@@ -43,15 +43,6 @@ final class DepositController extends AbstractController
             return $this->json(['error' => 'Currency must be a three-letter uppercase code.'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        if ($provider === 'codonix') {
-            if ($amountCents < CodonixPayment::MIN_AMOUNT || $amountCents > CodonixPayment::MAX_AMOUNT) {
-                return $this->json(['error' => 'Amount must be between 50 and 1000000 cents.'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
-            }
-            if (!in_array($currency, CodonixPayment::CURRENCIES, true)) {
-                return $this->json(['error' => 'Currency must be EUR, USD or GBP.'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
-            }
-        }
-
         try {
             $payment = $this->paymentFactory->create($provider, 'deposit');
             $result = $payment->create($amountCents, $currency);
