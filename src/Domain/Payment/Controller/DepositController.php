@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Domain\Payment\Controller;
 
 use App\Domain\Payment\PaymentFactory;
-use App\Domain\Payment\Provider\CodonixPayment;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Exception\JsonException;
@@ -42,7 +41,6 @@ final class DepositController extends AbstractController
         if (!is_string($currency) || preg_match('/^[A-Z]{3}$/D', $currency) !== 1) {
             return $this->json(['error' => 'Currency must be a three-letter uppercase code.'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
-
         try {
             $payment = $this->paymentFactory->create($provider, 'deposit');
             $result = $payment->create($amountCents, $currency);
