@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Domain\Logic;
 
+use App\Domain\Logic\Task\CountVowels;
 use App\Domain\Logic\Task\MergeIntervals;
+use App\Domain\Logic\Task\SecondLargest;
+use App\Domain\Logic\Task\TwoSum;
 
 /**
  * Runs a task from src/Domain/Logic/Task with predefined arguments.
@@ -36,6 +39,43 @@ final class Logic
                     ['arguments' => [[[2, 2], [2, 2]]], 'expected' => [[2, 2]]],
                     ['arguments' => [[[1, 1], [1, 3]]], 'expected' => [[1, 3]]],
                     ['arguments' => [[[-5, -1], [-2, 3]]], 'expected' => [[-5, 3]]],
+                ],
+            ],
+            'count-vowels' => [
+                'run' => static fn (string $s): int => (new CountVowels())->count($s),
+                'cases' => [
+                    ['arguments' => [''], 'expected' => 0],
+                    ['arguments' => ['PHP'], 'expected' => 0],
+                    ['arguments' => ['Hello World'], 'expected' => 3],
+                    ['arguments' => ['AEIOUaeiou'], 'expected' => 10],
+                    ['arguments' => ['Programming in PHP'], 'expected' => 4],
+                    ['arguments' => ['rhythm 2024!'], 'expected' => 0],
+                ],
+            ],
+            'second-largest' => [
+                'run' => static fn (array $nums): ?int => (new SecondLargest())->find($nums),
+                'cases' => [
+                    ['arguments' => [[]], 'expected' => null],
+                    ['arguments' => [[7]], 'expected' => null],
+                    ['arguments' => [[5, 5]], 'expected' => null],
+                    ['arguments' => [[1, 2]], 'expected' => 1],
+                    ['arguments' => [[3, 1, 4, 4, 2]], 'expected' => 3],
+                    ['arguments' => [[10, 9, 8, 10]], 'expected' => 9],
+                    ['arguments' => [[-3, -1, -2]], 'expected' => -2],
+                    ['arguments' => [[0, 0, 0, -1]], 'expected' => -1],
+                ],
+            ],
+            'two-sum' => [
+                'run' => static fn (array $nums, int $target): ?array => (new TwoSum())->find($nums, $target),
+                'cases' => [
+                    ['arguments' => [[2, 7, 11, 15], 9], 'expected' => [0, 1]],
+                    ['arguments' => [[3, 2, 4], 6], 'expected' => [1, 2]],
+                    ['arguments' => [[3, 3], 6], 'expected' => [0, 1]],
+                    ['arguments' => [[3], 6], 'expected' => null],
+                    ['arguments' => [[1, 2, 3], 10], 'expected' => null],
+                    ['arguments' => [[], 0], 'expected' => null],
+                    ['arguments' => [[1, 4, 2, 3, 5], 5], 'expected' => [0, 1]],
+                    ['arguments' => [[-1, -2, 3], 1], 'expected' => [1, 2]],
                 ],
             ],
         ];
